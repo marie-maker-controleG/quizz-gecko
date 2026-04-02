@@ -46,14 +46,15 @@
 
 <script>
     const data = [
-        { q: "De quand date la réglementation acoustique ?", o: ["2012", "2020", "2000", "1995"], c: 3, d: 2 },
+        // c = index de la réponse Verte (Bonne), d = index de la réponse Rouge (Leurre Duo)
+        { q: "De quand date la réglementation acoustique ?", o: ["2012", "2020", "2000", "1995"], c: 2, d: 3 }, // Bonne: 2000 / Duo: 1995 
         { q: "Dans la NRA2000, que veut dire NRA ?", o: ["Nouvelle réglementation acoustique", "Norme réglementaire acoustique", "Norme réception acoustique", "Norme réfraction acoustique"], c: 0, d: 1 },
         { q: "À partir de combien de logements dois-je des mesures acoustiques ?", o: ["30", "11", "25", "10"], c: 3, d: 1 },
         { q: "Quel est le niveau d'affaiblissement acoustique requis entre 2 logements ?", o: ["53dB", "55dB", "50dB", "58dB"], c: 0, d: 1 },
-        { q: "Quel label chez Prestaterre impose un renforcement de l'isolement aux bruits de chocs ?", o: ["BEE", "HQE", "BEE+", "QUALITEL"], c: 2, d: 0 },
+        { q: "Quel label chez Prestaterre impose un renforcement de l'isolement aux bruits de chocs ?", o: ["BEE", "HQE", "BEE+", "QUALITEL"], c: 2, d: 3 },
         { q: "Lors d'un test de bruit aérien, combien de dB la source émet-elle ?", o: ["80dB", "100dB", "200dB", "50dB"], c: 1, d: 0 },
         { q: "Si j'émet 54 dB et mon collègue 54 dB, combien de dB sera mesuré ?", o: ["54dB", "108dB", "55dB", "57dB"], c: 3, d: 2 },
-        { q: "Quelles sont les fréquences limites audibles par l'oreille humaine ?", o: ["20 à 20000Hz", "20 à 15000Hz", "100 à 10000Hz", "100 à 20000Hz"], c: 0, d: 1 },
+        { q: "Quelles sont les fréquences limites audibles par l'oreille humaine ?", o: ["20-20000Hz", "20-15000Hz", "100-10000Hz", "100-20000Hz"], c: 0, d: 1 },
         { q: "Mission Gecko : nuisance sonore d'une PAC sur son environnement ?", o: ["Classement façade", "Acoustique interne", "Analyse thermique", "Étude d'impact"], c: 3, d: 0 },
         { q: "À quoi sert le classement de façade ?", o: ["Classer pour ABF", "Affaiblissement façades exposées", "Classer la voie", "Séparatifs logements"], c: 1, d: 2 },
         { q: "Niveau d'affaiblissement minimal d'une façade sur l'extérieur ?", o: ["32dB", "40dB", "30dB", "Il n'y en a pas"], c: 2, d: 0 },
