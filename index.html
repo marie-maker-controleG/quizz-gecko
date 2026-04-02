@@ -11,46 +11,63 @@
         }
         body { font-family: sans-serif; background: var(--blanc-menthe); display: flex; justify-content: center; padding: 20px; }
         .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 800px; text-align: center; }
-        .q-text { font-size: 1.4rem; font-weight: bold; margin-bottom: 25px; color: #333; min-height: 60px; }
+        .q-text { font-size: 1.4rem; font-weight: bold; margin-bottom: 25px; color: #333; min-height: 80px; }
         .modes { display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; }
-        .btn-m { padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; background: #eee; }
+        .btn-m { padding: 12px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; background: #eee; transition: 0.3s; }
         .active-cash { background: var(--bleu-atlantique); color: white; }
         .active-duo { background: var(--bleu-persan); color: white; }
         .active-carre { background: var(--sauge-foncee); color: white; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
-        .opt { padding: 15px; border: 2px solid var(--sauge-claire); border-radius: 10px; display: none; background: white; align-items: center; justify-content: center; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; min-height: 150px; }
+        .opt { padding: 15px; border: 2px solid var(--sauge-claire); border-radius: 10px; display: none; background: white; align-items: center; justify-content: center; font-weight: 500; }
         .show { display: flex; }
         .win { background: var(--correct) !important; color: white; border-color: var(--sauge-foncee); }
-        .nav-btn { padding: 10px 20px; cursor: pointer; background: #333; color: white; border: none; border-radius: 5px; }
+        .nav-btn { padding: 10px 25px; cursor: pointer; background: #333; color: white; border: none; border-radius: 5px; font-weight: bold; }
     </style>
 </head>
 <body>
 <div class="card">
-    <div style="color: var(--sauge-foncee); margin-bottom: 10px;" id="num">Question 1</div>
+    <div style="color: var(--sauge-foncee); font-weight: bold; margin-bottom: 10px;" id="num">Question 1</div>
     <div class="q-text" id="q">Chargement...</div>
     <div class="modes">
-        <button class="btn-m" onclick="setM('cash')">CASH</button>
-        <button class="btn-m" onclick="setM('duo')">DUO</button>
-        <button class="btn-m" onclick="setM('carre')">CARRÉ</button>
+        <button class="btn-m" onclick="setM('cash')">CASH (5 pts)</button>
+        <button class="btn-m" onclick="setM('duo')">DUO (1 pt)</button>
+        <button class="btn-m" onclick="setM('carre')">CARRÉ (3 pts)</button>
     </div>
     <div class="grid">
         <div id="o0" class="opt"></div><div id="o1" class="opt"></div>
         <div id="o2" class="opt"></div><div id="o3" class="opt"></div>
     </div>
-    <button class="nav-btn" style="background:var(--sauge-foncee); width:100%; margin-bottom:20px;" onclick="rev()">RÉVÉLER LA RÉPONSE</button>
+    <button class="nav-btn" style="background:var(--sauge-foncee); width:100%; margin-bottom:20px; height: 50px;" onclick="rev()">RÉVÉLER LA RÉPONSE</button>
     <div style="display:flex; justify-content: space-between;">
         <button class="nav-btn" onclick="ch(-1)">Précédent</button>
         <button class="nav-btn" onclick="ch(1)">Suivant</button>
     </div>
 </div>
+
 <script>
     const data = [
-        { q: "De quand date la réglementation acoustique ?", o: ["2012", "2020", "2000", "1995"], c: 3, d: 0 },
+        { q: "De quand date la réglementation acoustique ?", o: ["2012", "2020", "2000", "1995"], c: 3, d: 2 },
         { q: "Dans la NRA2000, que veut dire NRA ?", o: ["Nouvelle réglementation acoustique", "Norme réglementaire acoustique", "Norme réception acoustique", "Norme réfraction acoustique"], c: 0, d: 1 },
-        { q: "A partir de combien de logement dois-je des mesures acoustiques ?", o: ["30", "11", "25", "10"], c: 3, d: 1 },
+        { q: "À partir de combien de logements dois-je des mesures acoustiques ?", o: ["30", "11", "25", "10"], c: 3, d: 1 },
         { q: "Quel est le niveau d'affaiblissement acoustique requis entre 2 logements ?", o: ["53dB", "55dB", "50dB", "58dB"], c: 0, d: 1 },
-        { q: "Quel niveau de label Prestaterre impose un renforcement bruits de chocs ?", o: ["BEE", "HQE", "BEE+", "QUALITEL"], c: 2, d: 0 }
+        { q: "Quel label chez Prestaterre impose un renforcement de l'isolement aux bruits de chocs ?", o: ["BEE", "HQE", "BEE+", "QUALITEL"], c: 2, d: 0 },
+        { q: "Lors d'un test de bruit aérien, combien de dB la source émet-elle ?", o: ["80dB", "100dB", "200dB", "50dB"], c: 1, d: 0 },
+        { q: "Si j'émet 54 dB et mon collègue 54 dB, combien de dB sera mesuré ?", o: ["54dB", "108dB", "55dB", "57dB"], c: 3, d: 2 },
+        { q: "Quelles sont les fréquences limites audibles par l'oreille humaine ?", o: ["20 à 20000Hz", "20 à 15000Hz", "100 à 10000Hz", "100 à 20000Hz"], c: 0, d: 1 },
+        { q: "Mission Gecko : nuisance sonore d'une PAC sur son environnement ?", o: ["Classement façade", "Acoustique interne", "Analyse thermique", "Étude d'impact"], c: 3, d: 0 },
+        { q: "À quoi sert le classement de façade ?", o: ["Classer pour ABF", "Affaiblissement façades exposées", "Classer la voie", "Séparatifs logements"], c: 1, d: 2 },
+        { q: "Niveau d'affaiblissement minimal d'une façade sur l'extérieur ?", o: ["32dB", "40dB", "30dB", "Il n'y en a pas"], c: 2, d: 0 },
+        { q: "Comment s'appelle cette machine (Question 12) ?", o: ["Source bruit rose", "Source bruit blanc", "Source bruit de fond", "Source bruit solidien"], c: 0, d: 1 },
+        { q: "Dalle béton 18cm, quel isolement requis pour un revêtement souple ?", o: ["17dB", "15dB", "21dB", "19dB"], c: 0, d: 3 },
+        { q: "Que signifie le 'A' dans dBA ?", o: ["Coeff d'impact", "Pondération perception humaine", "Voies classées A", "Qualité A"], c: 1, d: 0 },
+        { q: "Isolement façade exposée à une voie classée catégorie 3 ?", o: ["33dB", "42dB", "38dB", "35dB"], c: 2, d: 3 },
+        { q: "Distance d'impact du bord de la voie si classée catégorie 4 ?", o: ["30m", "100m", "250m", "10m"], c: 1, d: 0 },
+        { q: "Surface de base de l'aire d'absorption en partie commune ?", o: ["Plafond", "Parois", "Portes", "Sol"], c: 3, d: 0 },
+        { q: "Ratio d'aire d'absorption nécessaire (projet non labellisé) ?", o: ["1/2", "1/4", "1/6", "1/1"], c: 1, d: 2 },
+        { q: "Dépassement du séparatif entre logements dans les combles ?", o: ["20cm", "40cm", "50cm", "0cm"], c: 0, d: 1 },
+        { q: "Pondération façade perpendiculaire à une voie classée ?", o: ["-9dB", "-6dB", "-3dB", "-1dB"], c: 2, d: 1 }
     ];
+
     let cur = 0;
     function render() {
         const item = data[cur];
@@ -61,17 +78,25 @@
             el.innerText = item.o[i];
             el.className = 'opt';
         }
-        document.querySelectorAll('.btn-m').forEach(b => b.className = 'btn-m');
+        document.querySelectorAll('.btn-m').forEach(b => b.classList.remove('active-cash','active-duo','active-carre'));
     }
+
     function setM(m) {
         render();
         const item = data[cur];
-        document.querySelectorAll('.btn-m').forEach(b => { if(b.innerText === m.toUpperCase()) b.className = 'btn-m active-'+m; });
+        document.querySelectorAll('.btn-m').forEach(b => { if(b.innerText.includes(m.toUpperCase())) b.classList.add('active-'+m); });
         if(m === 'carre') for(let i=0; i<4; i++) document.getElementById('o'+i).classList.add('show');
         if(m === 'duo') { document.getElementById('o'+item.c).classList.add('show'); document.getElementById('o'+item.d).classList.add('show'); }
     }
-    function rev() { document.getElementById('o'+data[cur].c).classList.add('show', 'win'); }
-    function ch(v) { cur = Math.max(0, Math.min(data.length - 1, cur + v)); render(); }
+
+    function rev() { 
+        document.getElementById('o'+data[cur].c).classList.add('show', 'win'); 
+    }
+
+    function ch(v) { 
+        cur = Math.max(0, Math.min(data.length - 1, cur + v)); 
+        render(); 
+    }
     render();
 </script>
 </body>
